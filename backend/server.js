@@ -5,6 +5,8 @@ import cors from 'cors';
 import pool from './config/db.js';
 import productosRoutes from './rutas/productos.routes.js';
 import authRoutes from './rutas/auth.routes.js'
+import pedidosRoutes from './routes/pedidos.routes.js';
+
 
 const app = express();
 
@@ -38,6 +40,7 @@ app.get('/api/probar-bbdd', async (req, res) => {
 // Rutas de productos
 app.use('/api/productos', productosRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/pedidos', pedidosRoutes);
 
 // Arrancar el servidor
 const PORT = process.env.PORT || 3000;
